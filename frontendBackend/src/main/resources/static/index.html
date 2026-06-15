@@ -1,0 +1,180 @@
+<html>
+<script>
+    async function getSpiral(){
+        const n1 = document.getElementById("spi1").value
+        const response = await
+            fetch(`http://localhost:8082/calc/spiral/${n1}`);
+        const text = await response.text();
+        document.getElementById("res").innerText = text;
+    }
+    async function perfect(){
+        const n1 = document.getElementById("dig").value
+        const response = await
+            fetch(`http://localhost:8082/calc/perfect/${n1}`);
+        const text = await response.text();
+        document.getElementById("digit").innerText = text;
+    }
+    async function addNum(){
+        const n1 = document.getElementById("num1").value
+        const n2 = document.getElementById("num2").value
+        const response = await
+            fetch(`http://localhost:8082/calc/add/${n1}/${n2}`);
+        const text = await response.text();
+        document.getElementById("result").innerText = text;
+    }
+    async function subNum(){
+        const n1 = document.getElementById("sub1").value
+        const n2 = document.getElementById("sub2").value
+        const response = await
+            fetch(`http://localhost:8082/calc/sub/${n1}/${n2}`);
+        const text = await response.text();
+        document.getElementById("r5").innerText = text;
+    }
+    async function mulNum(){
+        const n1 = document.getElementById("mul1").value
+        const n2 = document.getElementById("mul2").value
+        const response = await
+            fetch(`http://localhost:8082/calc/mul/${n1}/${n2}`);
+        const text = await response.text();
+        document.getElementById("r6").innerText = text;
+    }
+    async function divNum(){
+        const n1 = document.getElementById("div1").value
+        const n2 = document.getElementById("div2").value
+        const response = await
+            fetch(`http://localhost:8082/calc/div/${n1}/${n2}`);
+        const text = await response.text();
+        document.getElementById("r7").innerText = text;
+    }
+    async function remNum(){
+        const n1 = document.getElementById("rem1").value
+        const n2 = document.getElementById("rem2").value
+        const response = await
+            fetch(`http://localhost:8082/calc/rem/${n1}/${n2}`);
+        const text = await response.text();
+        document.getElementById("r8").innerText = text;
+    }
+    async function sinNum(){
+        const n1 = document.getElementById("s1").value
+        const response = await
+            fetch(`http://localhost:8082/calc/sin/${n1}`);
+        const text = await response.text();
+        document.getElementById("r1").innerText = text;
+    }
+    async function cosNum(){
+        const n1 = document.getElementById("c1").value
+        const response = await
+            fetch(`http://localhost:8082/calc/cos/${n1}`);
+        const text = await response.text();
+        document.getElementById("r2").innerText = text;
+    }
+    async function sqNum(){
+        const n1 = document.getElementById("sq1").value
+        const response = await
+            fetch(`http://localhost:8082/calc/sq/${n1}`);
+        const text = await response.text();
+        document.getElementById("r4").innerText = text;
+    }
+    async function logNum(){
+        const n1 = document.getElementById("l1").value
+        const response = await
+            fetch(`http://localhost:8082/calc/log/${n1}`);
+        const text = await response.text();
+        document.getElementById("r3").innerText = text;
+    }
+
+</script>
+<style>
+    .container {
+        display: grid;
+        justify-self: center;
+        grid-template-columns: 600px 600px ;
+        gap: 10px;
+    }
+
+    .item {
+        background-color:aliceblue;
+        padding: 20px;
+        text-align: center;
+        border-radius: 50px;
+    }
+</style>
+<body>
+<center><h1 style="color: darkblue">CALCULATOR</h1></center>
+    <div class="container">
+        <div class="item">
+            <h2 style="color: darkblue">Add Two Numbers</h2>
+            <input style="border-color: dodgerblue" type="number" id="num1" placeholder="Enter first number">
+            <input style="border-color: dodgerblue" type="number" id="num2" placeholder="Enter second number">
+            <button style="border-color: dodgerblue; color: darkblue; background-color: lemonchiffon" onclick="addNum()">ADD</button>
+            <p style="color: darkblue" id="result"></p>
+        </div>
+        <div class="item">
+            <h2 style="color: darkblue">Subract Two Numbers</h2>
+            <input style="border-color: dodgerblue" type="number" id="sub1" placeholder="Enter first number">
+            <input style="border-color: dodgerblue" type="number" id="sub2" placeholder="Enter second number">
+            <button style="border-color: dodgerblue; color: darkblue; background-color: lemonchiffon" onclick="subNum()">SUBRACT</button>
+            <p style="color: darkblue" id="r5"></p>
+        </div>
+        <div class="item">
+            <h2 style="color: darkblue">Multiply Two Numbers</h2>
+            <input style="border-color: dodgerblue" type="number" id="mul1" placeholder="Enter first number">
+            <input style="border-color: dodgerblue" type="number" id="mul2" placeholder="Enter second number">
+            <button style="border-color: dodgerblue; color: darkblue; background-color: lemonchiffon" onclick="mulNum()">MULTIPLY</button>
+            <p style="color: darkblue" id="r6"></p>
+        </div>
+        <div class="item">
+            <h2 style="color: darkblue">Divide Two Numbers</h2>
+            <input style="border-color: dodgerblue" type="number" id="div1" placeholder="Enter first number">
+            <input style="border-color: dodgerblue" type="number" id="div2" placeholder="Enter second number">
+            <button style="border-color: dodgerblue; color: darkblue; background-color: lemonchiffon" onclick="divNum()">DIVIDE</button>
+            <p style="color: darkblue" id="r7"></p>
+        </div>
+        <div class="item">
+            <h2 style="color: darkblue">Remainder of Two Numbers</h2>
+            <input style="border-color: dodgerblue" type="number" id="rem1" placeholder="Enter first number">
+            <input style="border-color: dodgerblue" type="number" id="rem2" placeholder="Enter second number">
+            <button style="border-color: dodgerblue; color: darkblue; background-color: lemonchiffon" onclick="remNum()">REMAINDER</button>
+            <p style="color: darkblue" id="r8"></p>
+        </div>
+        <div class="item">
+            <h2 style="color: darkblue">Sin of a number</h2>
+            <input style="border-color: dodgerblue" type="number" id="s1" placeholder="Enter first number">
+            <button style="border-color: dodgerblue; color: darkblue; background-color: lemonchiffon" onclick="sinNum()">SIN</button>
+            <p style="color: darkblue" id="r1"></p>
+        </div>
+        <div class="item">
+            <h2 style="color: darkblue">Cos of a number</h2>
+            <input style="border-color: dodgerblue" type="number" id="c1" placeholder="Enter first number">
+            <button style="border-color: dodgerblue; color: darkblue; background-color: lemonchiffon" onclick="cosNum()">COS</button>
+            <p style="color: darkblue" id="r2"></p>
+        </div>
+        <div class="item">
+            <h2 style="color: darkblue">Log of a number</h2>
+            <input style="border-color: dodgerblue" type="number" id="l1" placeholder="Enter first number">
+            <button style="border-color: dodgerblue; color: darkblue; background-color: lemonchiffon" onclick="logNum()">LOG</button>
+            <p style="color: darkblue" id="r3"></p>
+        </div>
+        <div class="item">
+            <h2 style="color: darkblue">Square root of a number</h2>
+            <input style="border-color: dodgerblue" type="number" id="sq1" placeholder="Enter first number">
+            <button style="border-color: dodgerblue; color: darkblue; background-color: lemonchiffon" onclick="sqNum()">SQUARE ROOT</button>
+            <p style="color: darkblue" id="r4"></p>
+        </div>
+        <div class="item">
+            <h2 style="color: darkblue">Spiral of a matrix</h2>
+            <input style="border-color: dodgerblue" type="number" id="spi1" placeholder="Enter n value">
+            <button style="border-color: dodgerblue; color: darkblue; background-color: lemonchiffon" onclick="getSpiral()">SPIRAL MATRIX</button>
+            <p style="color: darkblue" id="res"></p>
+        </div>
+        <div class="item">
+            <h2 style="color: darkblue">Perfect Number</h2>
+            <input style="border-color: dodgerblue" type="number" id="dig" placeholder="Enter n value">
+            <button style="border-color: dodgerblue; color: darkblue; background-color: lemonchiffon" onclick="perfect()">PERFECT NUMBER</button>
+            <p style="color: darkblue" id="digit"></p>
+        </div>
+
+    </div>
+
+</body>
+</html>
